@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Proposta de Orçamento Ls</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="bi bi-file-earmark-text"></i> Gerador de Proposta de Orçamento</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-0">Preencha os dados abaixo para gerar uma proposta profissional em PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="bi bi-building"></i> Dados da Empresa (Remetente)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="empresaLogo" class="form-label">Logo da Empresa</label>
+                                <input type="file" class="form-control" id="empresaLogo" accept="image/*">
+                                <div id="logoPreview" class="mt-2 text-center"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="empresaNome" class="form-label">Nome da Empresa</label>
+                                <input type="text" class="form-control" id="empresaNome" placeholder="Ex: Minha Empresa LTDA">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="empresaCnpj" class="form-label">CNPJ</label>
+                                <input type="text" class="form-control" id="empresaCnpj" placeholder="00.000.000/0000-00">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="empresaEndereco" class="form-label">Endereço</label>
+                                <input type="text" class="form-control" id="empresaEndereco" placeholder="Rua, número, bairro">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="empresaCidade" class="form-label">Cidade</label>
+                                <input type="text" class="form-control" id="empresaCidade" placeholder="São Paulo">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="empresaTelefone" class="form-label">Telefone</label>
+                                <input type="text" class="form-control" id="empresaTelefone" placeholder="(11) 99999-9999">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="empresaEmail" class="form-label">E-mail</label>
+                                <input type="email" class="form-control" id="empresaEmail" placeholder="contato@empresa.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="empresaSite" class="form-label">Site</label>
+                                <input type="text" class="form-control" id="empresaSite" placeholder="www.empresa.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="bi bi-person"></i> Dados do Cliente</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="clienteNome" class="form-label">Nome / Razão Social</label>
+                                <input type="text" class="form-control" id="clienteNome" placeholder="Nome completo ou empresa">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="clienteDocumento" class="form-label">CPF / CNPJ</label>
+                                <input type="text" class="form-control" id="clienteDocumento" placeholder="000.000.000-00">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="clienteTelefone" class="form-label">Telefone</label>
+                                <input type="text" class="form-control" id="clienteTelefone" placeholder="(11) 99999-9999">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="clienteEndereco" class="form-label">Endereço</label>
+                                <input type="text" class="form-control" id="clienteEndereco" placeholder="Rua, número, bairro">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="clienteCidade" class="form-label">Cidade</label>
+                                <input type="text" class="form-control" id="clienteCidade" placeholder="São Paulo">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="clienteEmail" class="form-label">E-mail</label>
+                                <input type="email" class="form-control" id="clienteEmail" placeholder="cliente@email.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="bi bi-receipt"></i> Dados da Proposta</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label for="propostaNumero" class="form-label">Nº da Proposta</label>
+                                <input type="text" class="form-control" id="propostaNumero" placeholder="001/2026">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="propostaData" class="form-label">Data</label>
+                                <input type="date" class="form-control" id="propostaData">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="propostaValidade" class="form-label">Validade (dias)</label>
+                                <input type="number" class="form-control" id="propostaValidade" placeholder="15" value="15">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="propostaPrazo" class="form-label">Prazo de Entrega</label>
+                                <input type="text" class="form-control" id="propostaPrazo" placeholder="15 dias úteis">
+                            </div>
+                            <div class="col-12">
+                                <label for="propostaDescricao" class="form-label">Descrição / Escopo do Serviço</label>
+                                <textarea class="form-control" id="propostaDescricao" rows="3" placeholder="Descreva os serviços ou produtos oferecidos..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="propostaObservacoes" class="form-label">Observações / Condições</label>
+                                <textarea class="form-control" id="propostaObservacoes" rows="3" placeholder="Condições de pagamento, garantias, observações gerais..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-list-check"></i> Itens do Orçamento</h5>
+                        <button class="btn btn-sm btn-light" onclick="adicionarItem()">
+                            <i class="bi bi-plus-circle"></i> Adicionar Item
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="tabelaItens">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 5%">#</th>
+                                        <th style="width: 35%">Descrição</th>
+                                        <th style="width: 10%">Qtd</th>
+                                        <th style="width: 10%">Unidade</th>
+                                        <th style="width: 15%">Valor Unit. (R$)</th>
+                                        <th style="width: 15%">Total (R$)</th>
+                                        <th style="width: 10%">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabela">
+                                    <tr>
+                                        <td>1</td>
+                                        <td><input type="text" class="form-control form-control-sm" placeholder="Descrição do item"></td>
+                                        <td><input type="number" class="form-control form-control-sm qtd" value="1" min="1" onchange="calcularTotal()"></td>
+                                        <td><input type="text" class="form-control form-control-sm" placeholder="un" value="un"></td>
+                                        <td><input type="number" class="form-control form-control-sm valor" value="0" min="0" step="0.01" onchange="calcularTotal()"></td>
+                                        <td class="total-item text-end fw-bold">R$ 0,00</td>
+                                        <td><button class="btn btn-sm btn-danger" onclick="removerItem(this)"><i class="bi bi-trash"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="row justify-content-end">
+                            <div class="col-md-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-bold">Subtotal:</span>
+                                    <span id="subtotalValor" class="fw-bold">R$ 0,00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-bold">Desconto:</span>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" class="form-control" id="descontoValor" value="0" min="0" step="0.01" onchange="calcularTotais()">
+                                        <span class="input-group-text">R$</span>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <span class="fs-5 fw-bold">Total Geral:</span>
+                                    <span id="totalGeral" class="fs-4 fw-bold text-success">R$ 0,00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <button class="btn btn-primary btn-lg px-5 py-3 shadow" onclick="gerarPDF()">
+                    <i class="bi bi-file-earmark-pdf"></i> Gerar Proposta em PDF
+                </button>
+                <button class="btn btn-outline-secondary btn-lg px-5 py-3 shadow ms-2" onclick="limparFormulario()">
+                    <i class="bi bi-eraser"></i> Limpar Tudo
+                </button>
+            </div>
+        </div>
+    </div>
+    <footer class="text-center py-3 text-muted border-top">
+        <small>Ls Engenharia e Climatização &copy; 2026</small>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
